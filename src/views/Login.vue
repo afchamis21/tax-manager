@@ -3,7 +3,6 @@ import { invoke } from '@tauri-apps/api/core';
 import { Calculator } from 'lucide-vue-next';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { routes } from '../router';
 
 const router = useRouter();
 
@@ -23,7 +22,7 @@ const handleSubmit = async (e: SubmitEvent) => {
 
     if (success) {
       console.log("Login successful! Redirecting...");
-      router.replace(routes.main.path)
+      router.replace("/main/dashboard")
     }
   } catch (error) {
     // This catches the "Err" variant if you used Result<T, String> in Rust

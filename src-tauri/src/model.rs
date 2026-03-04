@@ -1,3 +1,4 @@
+use chrono::{DateTime, Utc};
 use serde::Serialize;
 
 #[derive(Clone, Serialize)]
@@ -17,6 +18,21 @@ pub struct ToastPayload {
 
 #[derive(Clone, Serialize, Default)]
 pub struct Session {
-    pub logged_in: bool,
-    pub user_email: Option<String>,
+    pub user: User,
+    pub expires_at: DateTime<Utc>
+}
+
+#[derive(Clone, Serialize, Default)]
+pub struct User {
+    pub email: String,
+    pub accent_color: String
+}
+
+impl User {
+    pub fn default_admin() -> Self {
+        Self {
+            email: "admin@test.com".to_string(),
+            accent_color: "cyan-500".to_string(),
+        }
+    }
 }

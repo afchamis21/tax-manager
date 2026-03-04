@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import NavBar from './components/NavBar.vue';
 import { ref } from 'vue';
 import ToastContainer from './components/ToastContainer.vue';
+import PageControls from './components/PageControls.vue';
 
 const isMaximized = ref(false);
 
@@ -16,11 +16,10 @@ const isMaximized = ref(false);
     ]"
   >
     <ToastContainer />
-    <NavBar @maximized-change="val => isMaximized = val" />
-    <div class="flex-1 w-full bg-white">
+    <PageControls @maximized-change="val => isMaximized = val" />
+    
+    <div class="flex-1 min-h-0 flex flex-col w-full bg-white">
       <router-view />
     </div>
   </div>
 </template>
-
-<style></style>
